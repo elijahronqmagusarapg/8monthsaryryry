@@ -447,13 +447,6 @@
         }
 
         /* ---------- stickers (MP4 icons; emoji shows if the video file is missing) ---------- */
-        #s1 .intro-gif {
-            display: block;
-            width: min(100%, 180px) !important;
-            height: auto;
-            margin: 0 auto;
-        }
-
         .sticker {
             position: relative;
             --gif: 56px;
@@ -474,7 +467,12 @@
             font-size: 54px
         }
 
-        /* intro GIF a bit larger */
+        /* intro sticker a bit larger */
+        #s1 .sticker.big {
+            --gif: 150px;
+            height: 160px
+        }
+
         .sticker video {
             display: block;
             width: var(--gif);
@@ -1342,8 +1340,9 @@
     <!-- ============ SCREEN 1: INTRO ============ -->
     <section class="screen" id="s1">
         <div class="stack">
-            <img class="intro-gif" src="https://media.tenor.com/8w5z0IbV8L8AAAAj/i-miss-you-coco-daisy.gif"
-                alt="I miss you Coco Daisy sticker" decoding="async">
+            <!-- STICKERS: data-video = your MP4 file (inside a "videos" folder). data-emoji = shown if the video is missing -->
+            <div class="sticker big" data-video="videos/intro.mov|videos/intro.webm|videos/intro.mp4" data-emoji="🧸💕">
+            </div>
             <h1 class="title">For my <span class="script">Ryry</span></h1>
             <p class="eyebrow">A little something from me to you</p>
             <div class="glass typebox">
@@ -1510,8 +1509,18 @@
                 v.play().catch(() => { });
             });
             v.addEventListener('error', () => v.remove());  // file missing: keep the emoji
+            // data-video can list several files separated by "|": the browser plays the first one it supports
+            //   .mov = HEVC with transparency (iPhone / Safari), .webm = transparent (Chrome / Android), .mp4 = plain
+            const typeOf = u => /\.mov(\?|$)/i.test(u) ? 'video/quicktime; codecs="hvc1"'
+                : /\.webm(\?|$)/i.test(u) ? 'video/webm' : 'video/mp4';
+            const list = src.split('|').map(u => u.trim()).filter(Boolean);
+            list.forEach((u, i) => {
+                const so = document.createElement('source');
+                so.src = u; so.type = typeOf(u);
+                if (i === list.length - 1) so.addEventListener('error', () => v.remove());
+                v.appendChild(so);
+            });
             el.appendChild(v);                               // in the page right away so iPhone loads it
-            v.src = src;
         });
         // if the phone blocked autoplay (Low Power Mode), the first tap starts every sticker
         document.addEventListener('pointerdown', () => {
