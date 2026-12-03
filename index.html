@@ -447,6 +447,16 @@
         }
 
         /* ---------- stickers (MP4 icons; emoji shows if the video file is missing) ---------- */
+        #s1 .intro-gif {
+            display: block;
+            width: min(150px, 45vw);
+            height: auto;
+            margin: 0 auto;
+            object-fit: contain;
+            filter: drop-shadow(0 4px 10px rgba(0, 0, 0, .35));
+            animation: float 4s ease-in-out infinite;
+        }
+
         .sticker {
             position: relative;
             --gif: 56px;
@@ -1340,9 +1350,7 @@
     <!-- ============ SCREEN 1: INTRO ============ -->
     <section class="screen" id="s1">
         <div class="stack">
-            <!-- STICKERS: data-video = your MP4 file (inside a "videos" folder). data-emoji = shown if the video is missing -->
-            <div class="sticker big" data-video="videos/intro.mov|videos/intro.webm|videos/intro.mp4" data-emoji="🧸💕">
-            </div>
+            <img class="intro-gif" src="intro.gif" alt="I miss you Coco Daisy sticker" decoding="async">
             <h1 class="title">For my <span class="script">Ryry</span></h1>
             <p class="eyebrow">A little something from me to you</p>
             <div class="glass typebox">
