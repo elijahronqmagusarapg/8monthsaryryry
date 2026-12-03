@@ -483,6 +483,16 @@
             height: 160px
         }
 
+        #s5 .end-video {
+            display: block;
+            width: 120px;
+            height: 130px;
+            margin: 0 auto;
+            object-fit: contain;
+            filter: drop-shadow(0 4px 10px rgba(0, 0, 0, .35));
+            animation: float 4s ease-in-out infinite;
+        }
+
         .sticker video {
             display: block;
             width: var(--gif);
@@ -1373,7 +1383,7 @@
             <div class="cards" id="moonCards">
                 <article class="card"
                     data-msg="Your voice is my favorite sound. Eight months in, it still calms every storm in me.">
-                    <div class="sticker" data-video="videos/voice.mp4" data-emoji="🐱"></div>
+                    <div class="sticker" data-video="videos/voice.mp4" data-emoji="😍"></div>
                     <h3>Your voice</h3><span class="tap">Tap to read</span>
                 </article>
                 <article class="card"
@@ -1383,16 +1393,16 @@
                 </article>
                 <article class="card"
                     data-msg="The way you care, in big ways and tiny ones, is something I never want to stop noticing.">
-                    <div class="sticker" data-video="videos/care.mp4" data-emoji="🌷"></div>
+                    <div class="sticker" data-video="videos/care.mp4" data-emoji="💌"></div>
                     <h3>Your care</h3><span class="tap">Tap to read</span>
                 </article>
                 <article class="card"
                     data-msg="Your heart is the safest place I know. Thank you for letting me stay there.">
-                    <div class="sticker" data-video="videos/heart.mp4" data-emoji="🐻"></div>
+                    <div class="sticker" data-video="videos/heart.mp4" data-emoji="😽"></div>
                     <h3>Your heart</h3><span class="tap">Tap to read</span>
                 </article>
                 <article class="card" data-msg="Just you. Out of everything in this world, it is always, simply, you.">
-                    <div class="sticker" data-video="videos/justyou.mp4" data-emoji="🧸"></div>
+                    <div class="sticker" data-video="videos/justyou.mp4" data-emoji="😸"></div>
                     <h3>Just you</h3><span class="tap">Tap to read</span>
                 </article>
             </div>
@@ -1420,9 +1430,9 @@
                 <!-- 3-picture photocard: flower1.png, flower2.png, flower3.png next to index.html (pink placeholder if missing) -->
                 <div class="flower-card" aria-hidden="true">
                     <div class="fc-row">
-                        <span class="fc" data-src="flower1.png"></span>
-                        <span class="fc" data-src="flower2.png"></span>
-                        <span class="fc" data-src="flower3.png"></span>
+                        <span class="fc" data-src="flower1.jpg"></span>
+                        <span class="fc" data-src="flower2.jpg"></span>
+                        <span class="fc" data-src="flower3.jpg"></span>
                     </div>
                     <span class="fc-cap">Ryry ♥</span>
                 </div>
@@ -1441,13 +1451,13 @@
 
             <!-- PHOTOS: make a folder called "photos" next to index.html and add 1.jpg ... 6.jpg. -->
             <div class="gallery" id="gallery">
-                <figure class="photo" data-photo="photos/1.jpg" data-cap="With Ryry 🌸" data-date="Month 1"></figure>
-                <figure class="photo" data-photo="photos/2.jpg" data-cap="Wandering with Ryry 🌙" data-date="Month 4">
+                <figure class="photo" data-photo="photos/1.jpg" data-cap="With Ryry 🥰" data-date="Month 1"></figure>
+                <figure class="photo" data-photo="photos/2.jpg" data-cap="Wandering with Ryry 💌" data-date="Month 4">
                 </figure>
-                <figure class="photo" data-photo="photos/3.jpg" data-cap="Ryry's smile ☀️" data-date="Month 6"></figure>
-                <figure class="photo" data-photo="photos/4.jpg" data-cap="Me and Ryry 💗" data-date="Month 8"></figure>
-                <figure class="photo" data-photo="photos/5.jpg" data-cap="Always Ryry 🌷" data-date="Month 8"></figure>
-                <figure class="photo" data-photo="photos/6.jpg" data-cap="My favourite place 🤍" data-date="Month 8">
+                <figure class="photo" data-photo="photos/3.jpg" data-cap="Ryry's smile 🥹" data-date="Month 6"></figure>
+                <figure class="photo" data-photo="photos/4.jpg" data-cap="Me and Ryry 💋" data-date="Month 8"></figure>
+                <figure class="photo" data-photo="photos/5.jpg" data-cap="Always Ryry 🌹" data-date="Month 8"></figure>
+                <figure class="photo" data-photo="photos/6.jpg" data-cap="My favourite place 💝" data-date="Month 8">
                 </figure>
             </div>
 
@@ -1465,7 +1475,10 @@
                 <span class="corner bl">✿</span>
                 <span class="corner br">✿</span>
 
-                <div class="sticker big" data-video="videos/example.mp4" data-emoji="🌙✨"></div>
+                <video class="end-video" autoplay muted loop playsinline preload="metadata"
+                    aria-label="Moon and sparkles animation">
+                    <source src="end.mp4" type="video/mp4">
+                </video>
                 <p class="eyebrow">The forever promise</p>
                 <div class="divider rv" style="--d:.3s"><span>♥</span></div>
 
