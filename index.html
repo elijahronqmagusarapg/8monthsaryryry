@@ -447,10 +447,10 @@
         }
 
         /* ---------- stickers (MP4 icons; emoji shows if the video file is missing) ---------- */
-        #s1 .intro-gif {
+        #s1 .intro-video {
             display: block;
             width: min(150px, 45vw);
-            height: auto;
+            height: min(150px, 45vw);
             margin: 0 auto;
             object-fit: contain;
             filter: drop-shadow(0 4px 10px rgba(0, 0, 0, .35));
@@ -1350,7 +1350,10 @@
     <!-- ============ SCREEN 1: INTRO ============ -->
     <section class="screen" id="s1">
         <div class="stack">
-            <img class="intro-gif" src="intro.gif" alt="I miss you Coco Daisy sticker" decoding="async">
+            <video class="intro-video" autoplay muted loop playsinline preload="metadata"
+                aria-label="I miss you Coco Daisy sticker">
+                <source src="intro.mp4" type="video/mp4">
+            </video>
             <h1 class="title">For my <span class="script">Ryry</span></h1>
             <p class="eyebrow">A little something from me to you</p>
             <div class="glass typebox">
