@@ -447,8 +447,10 @@
         }
 
         /* ---------- stickers (MP4 icons; emoji shows if the video file is missing) ---------- */
-        #s1 .tenor-gif-embed {
+        #s1 .intro-gif {
+            display: block;
             width: min(100%, 180px) !important;
+            height: auto;
             margin: 0 auto;
         }
 
@@ -1340,13 +1342,8 @@
     <!-- ============ SCREEN 1: INTRO ============ -->
     <section class="screen" id="s1">
         <div class="stack">
-            <div class="tenor-gif-embed" data-postid="17514063340342997183" data-share-method="host"
-                data-aspect-ratio="1" data-width="100%">
-                <a
-                    href="https://tenor.com/view/i-miss-you-coco-daisy-anywhere-door-long-distance-relationship-come-here-gif-17514063340342997183">I
-                    Miss You Coco Daisy Sticker</a>
-                from <a href="https://tenor.com/search/i+miss+you-stickers">I Miss You Stickers</a>
-            </div>
+            <img class="intro-gif" src="https://media.tenor.com/8w5z0IbV8L8AAAAj/i-miss-you-coco-daisy.gif"
+                alt="I miss you Coco Daisy sticker" decoding="async">
             <h1 class="title">For my <span class="script">Ryry</span></h1>
             <p class="eyebrow">A little something from me to you</p>
             <div class="glass typebox">
@@ -1713,7 +1710,6 @@
             requestAnimationFrame(loop);
         })();
     </script>
-    <script type="text/javascript" async src="https://tenor.com/embed.js"></script>
 </body>
 
 </html>
